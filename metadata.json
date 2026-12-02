@@ -1,0 +1,6 @@
+{
+  "name": "Richas",
+  "description": "Editorial fashion and knitwear boutique for discovering curated wool, linen, leather, and silk wardrobe pieces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

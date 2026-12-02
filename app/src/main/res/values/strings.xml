@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Richas</string>
+    <string name="search_placeholder">Search knitwear, coats, bags...</string>
+    <string name="promo_badge">Autumn Edit</string>
+    <string name="promo_title">Tailored warmth, up to 25% off</string>
+    <string name="promo_subtitle">Explore new merino &amp; wool arrivals</string>
+    <string name="categories_title">Categories</string>
+    <string name="see_all">See all</string>
+    <string name="recommended_title">Recommended for you</string>
+    <string name="view_grid">View grid</string>
+    <string name="view_list">View list</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_filter_search">Filter search</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_promo_banner">Richas Autumn Edit collection featuring tailored burgundy wool</string>
+</resources>
