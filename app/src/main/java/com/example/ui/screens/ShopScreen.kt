@@ -94,47 +94,7 @@ fun ShopScreen(
                             )
                         }
 
-                        Surface(
-                            onClick = onToggleAutumnEdit,
-                            shape = RoundedCornerShape(50),
-                            color = if (uiState.autumnEditOnly) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.primaryContainer
-                            },
-                            border = if (uiState.autumnEditOnly) {
-                                null
-                            } else {
-                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                            },
-                            modifier = Modifier.testTag("shop_autumn_edit_pill"),
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = if (uiState.autumnEditOnly) {
-                                        MaterialTheme.colorScheme.onPrimary
-                                    } else {
-                                        MaterialTheme.colorScheme.onPrimaryContainer
-                                    },
-                                    modifier = Modifier.size(14.dp),
-                                )
-                                Text(
-                                    text = "Autumn Edit",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = if (uiState.autumnEditOnly) {
-                                        MaterialTheme.colorScheme.onPrimary
-                                    } else {
-                                        MaterialTheme.colorScheme.onPrimaryContainer
-                                    },
-                                )
-                            }
-                        }
+
                     }
                 }
             }

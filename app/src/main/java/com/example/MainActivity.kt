@@ -96,7 +96,7 @@ fun RichasApp(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestinationRoute = navBackStackEntry?.destination?.route ?: ROUTE_HOME
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    val coroutineScope = rememberCoroutineScope()
 
     var showNotifications by remember { mutableStateOf(false) }
     var showFilterSheet by remember { mutableStateOf(false) }
@@ -147,7 +147,9 @@ fun RichasApp(
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val isExpandedWidth = maxWidth >= 600.dp
+        val constraints = this
+        val isExpandedWidth = constraints.maxWidth >= 600.dp
+
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -248,7 +250,7 @@ fun RichasApp(
                             onApplyPromoCode = { code ->
                                 val applied = viewModel.applyPromoCode(code)
                                 if (applied) {
-                                    scope.launch {
+                                    coroutineScope.launch {
                                         snackbarHostState.showSnackbar("Autumn Edit 25% discount applied")
                                     }
                                 }
@@ -285,7 +287,7 @@ fun RichasApp(
                                 onToggleFavorite = { viewModel.toggleFavorite(product.id) },
                                 onAddToCart = { size ->
                                     viewModel.addToCart(product, size)
-                                    scope.launch {
+                                    coroutineScope.launch {
                                         snackbarHostState.showSnackbar("${product.name} ($size) added to bag")
                                     }
                                 },
