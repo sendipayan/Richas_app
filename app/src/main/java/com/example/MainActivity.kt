@@ -281,6 +281,7 @@ fun RichasApp(
                         if (product != null) {
                             ProductDetailScreen(
                                 product = product,
+                                isExpandedWidth= isExpandedWidth,
                                 isFavorite = product.id in uiState.favoriteIds,
                                 preferredSize = uiState.preferredSize,
                                 onBack = { navController.popBackStack() },
