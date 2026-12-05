@@ -105,4 +105,7 @@ The codebase includes unit and Robolectric tests covering ViewModel state, produ
 
 ## 📄 License
 This project is maintained under standard application development terms.
-## [📱 Andriod APK](https://github.com/sendipayan/Richas_app/releases/download/v1.0.1/app-debug.apk)
+
+## 📱 Download APK
+
+[![Download Latest APK](https://img.shields.io/github/v/release/sendipayan/Richas_app?label=Download%20Latest%20APK&style=for-the-badge)](https://github.com/sendipayan/Richas_app/releases/latest/download/app-release.apk)
