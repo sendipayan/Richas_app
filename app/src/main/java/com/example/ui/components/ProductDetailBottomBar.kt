@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,7 +36,6 @@ fun ProductDetailBottomBar(
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
-        /*modifier = Modifier.border(1.dp, color = MaterialTheme.colorScheme.outlineVariant)*/
     ) {
         Column(
             modifier = if (!isExpandedWidth) {
