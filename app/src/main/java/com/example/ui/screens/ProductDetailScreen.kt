@@ -49,6 +49,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.model.Product
+import com.example.ui.components.ProductDetailBottomBar
 import com.example.ui.components.ProductDetailsMobileLayout
 import com.example.ui.components.ProductDetailsTabletLayout
 import com.example.ui.components.ProductPhoto
@@ -80,54 +81,14 @@ fun ProductDetailScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.surface,
         bottomBar = {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                tonalElevation = 0.dp,
-            ) {
-                Column(modifier = Modifier.navigationBarsPadding()) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column {
-                            Text(
-                                text = "Total",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                text = formatPrice(product.price),
-                                style = MaterialTheme.typography.titleLarge,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        Button(
-                            onClick = { onAddToCart(selectedSize) },
-                            shape = RoundedCornerShape(50),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(50.dp)
-                                .testTag("add_to_bag_button"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.ShoppingBag,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(modifier = Modifier.size(8.dp))
-                            Text(
-                                text = "Add to Bag · $selectedSize",
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                        }
-                    }
-                }
-            }
-        },
+            if (!isExpandedWidth)
+                ProductDetailBottomBar(
+                    product,
+                    onAddToCart,
+                    selectedSize,
+                    isExpandedWidth
+                )
+        }
     ) { innerPadding ->
         Box (
             modifier = Modifier
@@ -142,7 +103,9 @@ fun ProductDetailScreen(
                    isFavorite,
                    onToggleFavorite,
                    selectedSize,
-                   { selectedSize = it }
+                   { selectedSize = it },
+                   onAddToCart,
+                   isExpandedWidth
                )
            } else {
                ProductDetailsMobileLayout(
