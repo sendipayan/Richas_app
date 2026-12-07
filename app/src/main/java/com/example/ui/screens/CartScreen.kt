@@ -69,6 +69,7 @@ fun CartScreen(
     onPlaceOrder: () -> OrderRecord?,
     onBrowseShop: () -> Unit,
     modifier: Modifier = Modifier,
+    isExpandedWidth: Boolean = false,
 ) {
     var promoInput by remember { mutableStateOf("") }
     var promoError by remember { mutableStateOf<String?>(null) }
@@ -150,7 +151,7 @@ fun CartScreen(
                     onClick = onBrowseShop,
                     shape = RoundedCornerShape(50),
                     modifier = Modifier
-                        .height(48.dp)
+                        .height(if (isExpandedWidth) 56.dp else 48.dp)
                         .testTag("empty_cart_explore_button"),
                 ) {
                     Text("Explore Collection")
@@ -291,7 +292,7 @@ fun CartScreen(
                                         },
                                         shape = RoundedCornerShape(12.dp),
                                         modifier = Modifier
-                                            .height(52.dp)
+                                            .height(if (isExpandedWidth) 58.dp else 52.dp)
                                             .testTag("apply_promo_button"),
                                     ) {
                                         Text("Apply")
@@ -359,7 +360,7 @@ fun CartScreen(
                                 shape = RoundedCornerShape(50),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(50.dp)
+                                    .height(if (isExpandedWidth) 58.dp else 50.dp)
                                     .testTag("checkout_button"),
                             ) {
                                 Text(

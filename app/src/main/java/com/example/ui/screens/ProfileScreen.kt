@@ -69,6 +69,7 @@ fun ProfileScreen(
     onToggleDarkTheme: (Boolean) -> Unit,
     onSelectPreferredSize: (String) -> Unit,
     modifier: Modifier = Modifier,
+    isExpandedWidth: Boolean = false,
 ) {
     val systemDark = isSystemInDarkTheme()
     val effectiveDark = uiState.darkThemeOverride ?: systemDark
@@ -110,7 +111,7 @@ fun ProfileScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(52.dp)
+                                    .size(if (isExpandedWidth) 64.dp else 52.dp)
                                     .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.primary),
                                 contentAlignment = Alignment.Center,
@@ -257,7 +258,7 @@ fun ProfileScreen(
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(48.dp)
+                                .height(if (isExpandedWidth) 56.dp else 48.dp)
                                 .testTag("save_profile_button"),
                         ) {
                             if (isSaved) {

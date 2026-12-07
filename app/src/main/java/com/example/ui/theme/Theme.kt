@@ -119,6 +119,7 @@ object RichasTheme {
 @Composable
 fun RichasTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    isExpandedWidth: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
@@ -127,11 +128,12 @@ fun RichasTheme(
         success = SuccessGreen,
         warning = WarningAmber,
     )
+    val typography = getScaledTypography(isExpandedWidth)
 
     CompositionLocalProvider(LocalRichasExtendedColors provides extended) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = RichasTypography,
+            typography = typography,
             shapes = RichasShapes,
             content = content,
         )

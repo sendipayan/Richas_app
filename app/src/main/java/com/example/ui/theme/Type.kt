@@ -127,3 +127,28 @@ val MonoSmallStyle = TextStyle(
     lineHeight = 16.sp,
     letterSpacing = 0.2.sp,
 )
+
+fun getScaledTypography(isExpandedWidth: Boolean): Typography {
+    if (!isExpandedWidth) return RichasTypography
+    val factor = 1.20f
+    return Typography(
+        displayMedium = RichasTypography.displayMedium.scaled(factor),
+        headlineLarge = RichasTypography.headlineLarge.scaled(factor),
+        headlineMedium = RichasTypography.headlineMedium.scaled(factor),
+        headlineSmall = RichasTypography.headlineSmall.scaled(factor),
+        titleLarge = RichasTypography.titleLarge.scaled(factor),
+        titleMedium = RichasTypography.titleMedium.scaled(factor),
+        titleSmall = RichasTypography.titleSmall.scaled(factor),
+        bodyLarge = RichasTypography.bodyLarge.scaled(factor),
+        bodyMedium = RichasTypography.bodyMedium.scaled(factor),
+        bodySmall = RichasTypography.bodySmall.scaled(factor),
+        labelLarge = RichasTypography.labelLarge.scaled(factor),
+        labelMedium = RichasTypography.labelMedium.scaled(factor),
+        labelSmall = RichasTypography.labelSmall.scaled(factor),
+    )
+}
+
+private fun TextStyle.scaled(factor: Float): TextStyle = this.copy(
+    fontSize = (fontSize.value * factor).sp,
+    lineHeight = if (lineHeight.isSp) (lineHeight.value * factor).sp else lineHeight,
+)

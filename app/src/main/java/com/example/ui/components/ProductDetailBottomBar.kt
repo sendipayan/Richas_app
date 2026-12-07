@@ -70,13 +70,13 @@ fun ProductDetailBottomBar(
                     shape = RoundedCornerShape(50),
                     modifier = Modifier
                         .weight(1f)
-                        .height(50.dp)
+                        .height(if (isExpandedWidth) 60.dp else 50.dp)
                         .testTag("add_to_bag_button"),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.ShoppingBag,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(if (isExpandedWidth) 22.dp else 18.dp),
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Text(

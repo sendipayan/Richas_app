@@ -80,9 +80,10 @@ class MainActivity : ComponentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val darkTheme = uiState.darkThemeOverride ?: isSystemInDarkTheme()
 
-            RichasTheme(darkTheme = darkTheme) {
-                RichasApp(viewModel = viewModel)
-            }
+            RichasApp(
+                viewModel = viewModel,
+                darkTheme = darkTheme,
+            )
         }
     }
 }
@@ -90,6 +91,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun RichasApp(
     viewModel: RichasViewModel,
+    darkTheme: Boolean = isSystemInDarkTheme(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
@@ -150,149 +152,155 @@ fun RichasApp(
         val constraints = this
         val isExpandedWidth = constraints.maxWidth >= 600.dp
 
-
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentWindowInsets = if (isTopLevelRoute) {
-                WindowInsets.safeDrawing
-            } else {
-                WindowInsets(0, 0, 0, 0)
-            },
-            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            bottomBar = {
-                if (isTopLevelRoute && !isExpandedWidth) {
-                    RichasBottomNavigationBar(
-                        currentRoute = currentDestinationRoute,
-                        cartCount = uiState.totalCartCount,
-                        onNavigate = ::navigateTopLevel,
-                    )
-                }
-            },
-        ) { innerPadding ->
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            ) {
-                if (isTopLevelRoute && isExpandedWidth) {
-                    RichasNavigationRail(
-                        currentRoute = currentDestinationRoute,
-                        cartCount = uiState.totalCartCount,
-                        onNavigate = ::navigateTopLevel,
-                    )
-                    VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                }
-
-                NavHost(
-                    navController = navController,
-                    startDestination = ROUTE_HOME,
-                    modifier = Modifier.weight(1f),
+        RichasTheme(
+            darkTheme = darkTheme,
+            isExpandedWidth = isExpandedWidth,
+        ) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentWindowInsets = if (isTopLevelRoute) {
+                    WindowInsets.safeDrawing
+                } else {
+                    WindowInsets(0, 0, 0, 0)
+                },
+                snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                bottomBar = {
+                    if (isTopLevelRoute && !isExpandedWidth) {
+                        RichasBottomNavigationBar(
+                            currentRoute = currentDestinationRoute,
+                            cartCount = uiState.totalCartCount,
+                            onNavigate = ::navigateTopLevel,
+                        )
+                    }
+                },
+            ) { innerPadding ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
                 ) {
-                    composable(ROUTE_HOME) {
-                        HomeScreen(
-                            uiState = uiState,
-                            isExpandedWidth = isExpandedWidth,
-                            onNotificationsClick = { showNotifications = true },
-                            onSearchQueryChange = viewModel::updateSearchQuery,
-                            onFilterClick = { showFilterSheet = true },
-                            onBannerClick = {
-                                viewModel.setAutumnEditOnly(true)
-                                viewModel.selectCategory(ProductCategory.ALL)
-                                navigateTopLevel(ROUTE_SHOP)
-                            },
-                            onSeeAllCategoriesClick = {
-                                viewModel.setAutumnEditOnly(false)
-                                navigateTopLevel(ROUTE_SHOP)
-                            },
-                            onCategorySelected = viewModel::selectCategory,
-                            onToggleGridView = viewModel::toggleGridView,
-                            onProductClick = { openProductDetail(it.id) },
-                            onFavoriteClick = { product ->
-                                viewModel.toggleFavorite(product.id)
-                            },
-                            onClearFilters = {
-                                viewModel.selectCategory(ProductCategory.ALL)
-                                viewModel.updateSearchQuery("")
-                                viewModel.setAutumnEditOnly(false)
-                                viewModel.setSortOption(SortOption.FEATURED)
-                            },
+                    if (isTopLevelRoute && isExpandedWidth) {
+                        RichasNavigationRail(
+                            currentRoute = currentDestinationRoute,
+                            cartCount = uiState.totalCartCount,
+                            onNavigate = ::navigateTopLevel,
                         )
+                        VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     }
 
-                    composable(ROUTE_SHOP) {
-                        ShopScreen(
-                            uiState = uiState,
-                            isExpandedWidth = isExpandedWidth,
-                            onSearchQueryChange = viewModel::updateSearchQuery,
-                            onFilterClick = { showFilterSheet = true },
-                            onCategorySelected = viewModel::selectCategory,
-                            onToggleAutumnEdit = {
-                                viewModel.setAutumnEditOnly(!uiState.autumnEditOnly)
-                            },
-                            onProductClick = { openProductDetail(it.id) },
-                            onFavoriteClick = { viewModel.toggleFavorite(it.id) },
-                            onClearFilters = {
-                                viewModel.selectCategory(ProductCategory.ALL)
-                                viewModel.updateSearchQuery("")
-                                viewModel.setAutumnEditOnly(false)
-                                viewModel.setSortOption(SortOption.FEATURED)
-                            },
-                        )
-                    }
-
-                    composable(ROUTE_CART) {
-                        CartScreen(
-                            uiState = uiState,
-                            onProductClick = { openProductDetail(it.id) },
-                            onUpdateQuantity = viewModel::updateCartQuantity,
-                            onRemoveItem = viewModel::removeFromCart,
-                            onApplyPromoCode = { code ->
-                                val applied = viewModel.applyPromoCode(code)
-                                if (applied) {
-                                    coroutineScope.launch {
-                                        snackbarHostState.showSnackbar("Autumn Edit 25% discount applied")
-                                    }
-                                }
-                                applied
-                            },
-                            onClearPromoCode = viewModel::clearPromoCode,
-                            onPlaceOrder = viewModel::placeOrder,
-                            onBrowseShop = { navigateTopLevel(ROUTE_SHOP) },
-                        )
-                    }
-
-                    composable(ROUTE_PROFILE) {
-                        ProfileScreen(
-                            uiState = uiState,
-                            onProductClick = { openProductDetail(it.id) },
-                            onFavoriteClick = { viewModel.toggleFavorite(it.id) },
-                            onToggleDarkTheme = { isDark -> viewModel.setDarkThemeOverride(isDark) },
-                            onSelectPreferredSize = viewModel::setPreferredSize,
-                        )
-                    }
-
-                    composable(
-                        route = "$ROUTE_PRODUCT_DETAIL/{productId}",
-                        arguments = listOf(navArgument("productId") { type = NavType.StringType }),
-                    ) { backStackEntry ->
-                        val productId = backStackEntry.arguments?.getString("productId")
-                        val product = productId?.let(viewModel::findProduct)
-                        if (product != null) {
-                            ProductDetailScreen(
-                                product = product,
-                                isExpandedWidth= isExpandedWidth,
-                                isFavorite = product.id in uiState.favoriteIds,
-                                preferredSize = uiState.preferredSize,
-                                onBack = { navController.popBackStack() },
-                                onToggleFavorite = { viewModel.toggleFavorite(product.id) },
-                                onAddToCart = { size ->
-                                    viewModel.addToCart(product, size)
-                                    coroutineScope.launch {
-                                        snackbarHostState.showSnackbar("${product.name} ($size) added to bag")
-                                    }
+                    NavHost(
+                        navController = navController,
+                        startDestination = ROUTE_HOME,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        composable(ROUTE_HOME) {
+                            HomeScreen(
+                                uiState = uiState,
+                                isExpandedWidth = isExpandedWidth,
+                                onNotificationsClick = { showNotifications = true },
+                                onSearchQueryChange = viewModel::updateSearchQuery,
+                                onFilterClick = { showFilterSheet = true },
+                                onBannerClick = {
+                                    viewModel.setAutumnEditOnly(true)
+                                    viewModel.selectCategory(ProductCategory.ALL)
+                                    navigateTopLevel(ROUTE_SHOP)
+                                },
+                                onSeeAllCategoriesClick = {
+                                    viewModel.setAutumnEditOnly(false)
+                                    navigateTopLevel(ROUTE_SHOP)
+                                },
+                                onCategorySelected = viewModel::selectCategory,
+                                onToggleGridView = viewModel::toggleGridView,
+                                onProductClick = { openProductDetail(it.id) },
+                                onFavoriteClick = { product ->
+                                    viewModel.toggleFavorite(product.id)
+                                },
+                                onClearFilters = {
+                                    viewModel.selectCategory(ProductCategory.ALL)
+                                    viewModel.updateSearchQuery("")
+                                    viewModel.setAutumnEditOnly(false)
+                                    viewModel.setSortOption(SortOption.FEATURED)
                                 },
                             )
+                        }
+
+                        composable(ROUTE_SHOP) {
+                            ShopScreen(
+                                uiState = uiState,
+                                isExpandedWidth = isExpandedWidth,
+                                onSearchQueryChange = viewModel::updateSearchQuery,
+                                onFilterClick = { showFilterSheet = true },
+                                onCategorySelected = viewModel::selectCategory,
+                                onToggleAutumnEdit = {
+                                    viewModel.setAutumnEditOnly(!uiState.autumnEditOnly)
+                                },
+                                onProductClick = { openProductDetail(it.id) },
+                                onFavoriteClick = { viewModel.toggleFavorite(it.id) },
+                                onClearFilters = {
+                                    viewModel.selectCategory(ProductCategory.ALL)
+                                    viewModel.updateSearchQuery("")
+                                    viewModel.setAutumnEditOnly(false)
+                                    viewModel.setSortOption(SortOption.FEATURED)
+                                },
+                            )
+                        }
+
+                        composable(ROUTE_CART) {
+                            CartScreen(
+                                uiState = uiState,
+                                isExpandedWidth = isExpandedWidth,
+                                onProductClick = { openProductDetail(it.id) },
+                                onUpdateQuantity = viewModel::updateCartQuantity,
+                                onRemoveItem = viewModel::removeFromCart,
+                                onApplyPromoCode = { code ->
+                                    val applied = viewModel.applyPromoCode(code)
+                                    if (applied) {
+                                        coroutineScope.launch {
+                                            snackbarHostState.showSnackbar("Autumn Edit 25% discount applied")
+                                        }
+                                    }
+                                    applied
+                                },
+                                onClearPromoCode = viewModel::clearPromoCode,
+                                onPlaceOrder = viewModel::placeOrder,
+                                onBrowseShop = { navigateTopLevel(ROUTE_SHOP) },
+                            )
+                        }
+
+                        composable(ROUTE_PROFILE) {
+                            ProfileScreen(
+                                uiState = uiState,
+                                isExpandedWidth = isExpandedWidth,
+                                onProductClick = { openProductDetail(it.id) },
+                                onFavoriteClick = { viewModel.toggleFavorite(it.id) },
+                                onToggleDarkTheme = { isDark -> viewModel.setDarkThemeOverride(isDark) },
+                                onSelectPreferredSize = viewModel::setPreferredSize,
+                            )
+                        }
+
+                        composable(
+                            route = "$ROUTE_PRODUCT_DETAIL/{productId}",
+                            arguments = listOf(navArgument("productId") { type = NavType.StringType }),
+                        ) { backStackEntry ->
+                            val productId = backStackEntry.arguments?.getString("productId")
+                            val product = productId?.let(viewModel::findProduct)
+                            if (product != null) {
+                                ProductDetailScreen(
+                                    product = product,
+                                    isExpandedWidth = isExpandedWidth,
+                                    isFavorite = product.id in uiState.favoriteIds,
+                                    preferredSize = uiState.preferredSize,
+                                    onBack = { navController.popBackStack() },
+                                    onToggleFavorite = { viewModel.toggleFavorite(product.id) },
+                                    onAddToCart = { size ->
+                                        viewModel.addToCart(product, size)
+                                        coroutineScope.launch {
+                                            snackbarHostState.showSnackbar("${product.name} ($size) added to bag")
+                                        }
+                                    },
+                                )
+                            }
                         }
                     }
                 }
